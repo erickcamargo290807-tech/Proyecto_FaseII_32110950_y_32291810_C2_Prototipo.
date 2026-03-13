@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caja — Cafetín Central</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <p class="navbar-marca">~/cafetín-central</p>
+    <a class="navbar-salir" href="../index.html">Cerrar sesión</a>
+  </nav>
+
+  <main class="contenedor-principal">
+
+    <!-- Lista de productos -->
+    <div class="panel-productos">
+      <h2 class="panel-titulo">Productos disponibles</h2>
+      <div class="lista-productos" id="lista-productos"></div>
+    </div>
+
+    <!-- Pedido en curso -->
+    <div class="panel-pedido">
+      <h2 class="panel-titulo">Pedido en curso</h2>
+      <div class="pedido-items" id="pedido-items">
+        <p class="vacio-msg">Selecciona productos de la lista.</p>
+      </div>
+      <div class="pedido-footer" id="pedido-footer"></div>
+    </div>
+
+  </main>
+
+  <!-- Modal recibo -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3 class="modal-titulo">Recibo Emitido</h3>
+      <div class="recibo-contenido" id="recibo-contenido"></div>
+      <p class="recibo-gracias">¡Gracias por su compra!</p>
+      <button class="modal-boton" id="modal-boton">Nueva venta</button>
+    </div>
+  </div>
+
+  <script src="../global/productos.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

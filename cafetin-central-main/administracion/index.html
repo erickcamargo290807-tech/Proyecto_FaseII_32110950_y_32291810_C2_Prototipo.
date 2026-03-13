@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración — Cafetín Central</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <p class="navbar-marca">~/cafetín-central</p>
+    <div class="navbar-links">
+      <button class="nav-btn activo" data-seccion="seccion-agregar">Agregar producto</button>
+      <button class="nav-btn" data-seccion="seccion-eliminar">Eliminar producto</button>
+    </div>
+    <a class="navbar-salir" href="../index.html">Cerrar sesión</a>
+  </nav>
+
+  <main class="contenedor-principal">
+
+    <!-- Sección agregar -->
+    <div class="seccion activo" id="seccion-agregar">
+      <h2 class="seccion-titulo">Agregar al Menú</h2>
+
+      <div class="formulario">
+        <div class="grupo">
+          <label class="grupo-label" for="input-nombre">Nombre del producto</label>
+          <input class="grupo-input" type="text" id="input-nombre"
+            placeholder="Ej. Cachapa con Queso" />
+        </div>
+        <div class="grupo">
+          <label class="grupo-label" for="input-precio">Precio ($)</label>
+          <input class="grupo-input" type="number" id="input-precio"
+            placeholder="0.00" min="0.01" step="0.01"
+            onkeydown="return !['e','E','+','-'].includes(event.key)" />
+        </div>
+        <div class="grupo">
+          <label class="grupo-label" for="input-categoria">Categoría</label>
+          <select class="grupo-input grupo-select" id="input-categoria">
+            <option value="Desayuno">Desayuno</option>
+            <option value="Almuerzo">Almuerzo</option>
+            <option value="Bebida">Bebida</option>
+            <option value="Dulce">Dulce</option>
+            <option value="Postre">Postre</option>
+          </select>
+        </div>
+        <div class="grupo">
+          <label class="grupo-label" for="input-imagen">Imagen del producto (.webp)</label>
+          <input class="grupo-input grupo-file" type="file" id="input-imagen"
+            accept=".webp" />
+          <p class="grupo-hint">Solo se aceptan archivos .webp</p>
+        </div>
+        <button class="boton-primario" id="boton-agregar">Agregar producto</button>
+      </div>
+
+      <p class="aviso-exito" id="aviso-exito">Producto agregado exitosamente.</p>
+
+      <div class="productos-agregados" id="productos-agregados-wrapper" style="display:none">
+        <h3 class="subtitulo">Productos agregados en esta sesión</h3>
+        <div class="lista-agregados" id="lista-agregados"></div>
+      </div>
+    </div>
+
+    <!-- Sección eliminar -->
+    <div class="seccion" id="seccion-eliminar">
+      <h2 class="seccion-titulo">Eliminar del Menú</h2>
+
+      <div class="aviso-confirmacion" id="aviso-confirmacion" style="display:none">
+        <p>¿Deseas eliminar <strong id="confirmacion-nombre"></strong>?</p>
+        <div class="confirmacion-botones">
+          <button class="boton-primario" onclick="confirmar_eliminacion()">Confirmar</button>
+          <button class="boton-secundario" onclick="cancelar_eliminacion()">Cancelar</button>
+        </div>
+      </div>
+
+      <p class="aviso-exito" id="aviso-eliminado" style="display:none">
+        Producto eliminado correctamente.
+      </p>
+
+      <div class="lista-eliminar" id="lista-eliminar"></div>
+    </div>
+
+  </main>
+
+  <script src="../global/productos.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

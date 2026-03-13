@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafetin Central</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Aviso de mensaje de credenciales incorrectas -->
+  <div class="aviso-error-formulario" style="display:none">
+    <p class="mensaje-error">Credenciales incorrectas.</p>
+    <button class="boton-error">Ok</button>
+  </div>
+
+  <!-- Contenedor de formulario para iniciar sesion  -->
+  <div class="contenedor-formulario">
+    <!-- Encabezado del formulario -->
+    <div class="cabecera-formulario">
+      <p class="label-titulo-formulario">Cafetin Central</p>
+      <h1 class="titulo-formulario">Bienvenido</h1>
+      <p class="subtitulo-formulario">Sistema de gestión de la cafetería de la UCV.</p>
+    </div>
+
+    <!-- Cuerpo del formulario-->
+    <div class="cuerpo-formulario">
+      <!-- Introducir usuario -->
+      <div class="grupo-formulario">
+        <label class="label-cuerpo" for="usuario">Usuario</label>
+        <input class="input-cuerpo" type="text" id="usuario" autocomplete="username" />
+      </div>
+      <!-- Introducir contraseña -->
+      <div class="grupo-formulario">
+        <label class="label-cuerpo" for="contraseña">Contraseña</label>
+        <input class="input-cuerpo" type="password" id="contraseña" autocomplete="current-password" />
+      </div>
+      <button class="boton-login" id="boton-login">Iniciar Sesión</button>
+    </div>
+
+    <!-- Pie de pagina del formulario -->
+    <div class="piedepagina-formulario">
+      <p>UCV - Introducción a la Informática</p>
+    </div>
+  </div>
+
+  <div class="contenedor-imagen" id="contenedor-imagen">
+    <img src="./imagenes/ucv.webp" alt="UCV" />
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
+

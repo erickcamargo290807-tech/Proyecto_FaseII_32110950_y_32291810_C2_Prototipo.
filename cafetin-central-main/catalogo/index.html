@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo — Cafetín Central</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+  <nav class="navbar">
+    <p class="navbar-marca">~/cafetín-central</p>
+    <div class="navbar-links">
+      <button class="nav-btn activo" data-seccion="seccion-catalogo">Catálogo</button>
+      <button class="nav-btn" data-seccion="seccion-carrito">
+        Carrito <span class="contador-carrito" id="contador-carrito">0</span>
+      </button>
+      <button class="nav-btn" data-seccion="seccion-historial">Historial</button>
+    </div>
+    <a class="navbar-salir" href="../index.html">Cerrar sesión</a>
+  </nav>
+
+  <main class="contenedor-principal">
+
+    <!-- Sección catálogo -->
+    <div class="seccion activo" id="seccion-catalogo">
+      <div class="seccion-cabecera">
+        <h2 class="seccion-titulo">Menú del día</h2>
+        <div class="filtros" id="filtros"></div>
+      </div>
+      <div class="grilla-productos" id="grilla-productos"></div>
+    </div>
+
+    <!-- Sección carrito -->
+    <div class="seccion" id="seccion-carrito">
+      <div class="seccion-cabecera">
+        <h2 class="seccion-titulo">Carrito de Compras</h2>
+      </div>
+      <div class="lista-carrito" id="lista-carrito"></div>
+      <div class="resumen-carrito" id="resumen-carrito"></div>
+    </div>
+
+    <!-- Sección historial -->
+    <div class="seccion" id="seccion-historial">
+      <div class="seccion-cabecera">
+        <h2 class="seccion-titulo">Historial de Compras</h2>
+        <p class="puntos-msg">⭐ Tienes <strong id="puntos-display">150</strong> puntos acumulados</p>
+      </div>
+      <div class="lista-historial" id="lista-historial"></div>
+    </div>
+
+  </main>
+
+  <!-- Modal de compra exitosa -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <p class="modal-icono">✓</p>
+      <h3 class="modal-titulo">¡Compra exitosa!</h3>
+      <p class="modal-subtitulo">Tu pedido ha sido registrado correctamente.</p>
+      <button class="modal-boton" id="modal-boton">Aceptar</button>
+    </div>
+  </div>
+
+  <script src="../global/productos.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
